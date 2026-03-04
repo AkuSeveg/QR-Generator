@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QR Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+</head>
+<body>
+
+    <div id="landingPage" class="landing-container">
+        <div class="landing-content">
+            <div class="brand-logo-icon">
+                <div class="logo-dot"></div>
+                <div class="logo-dot"></div>
+                <div class="logo-dot"></div>
+                <div class="logo-dot alt"></div>
+            </div>
+            
+            <h1 class="landing-title">QR Generate</h1>
+            <p class="landing-desc">Platform yang didesain untuk membuat dan mengelola QR Code berkualitas tinggi dengan mudah untuk semua orang.</p>
+
+            <div class="terms-checkbox">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="agreeTerms" checked>
+                    <span class="checkmark"></span>
+                    <span class="terms-text">Saya setuju dengan Syarat & Ketentuan serta menyetujui Kebijakan Privasi dari QR generate.</span>
+                </label>
+            </div>
+
+            <div class="landing-actions">
+                <button id="startAppBtn" class="landing-btn-primary">
+                    <div class="btn-text">
+                        <strong>Buat QR Code Baru</strong>
+                        <span>Mulai generate QR tanpa login</span>
+                    </div>
+                    <span class="chevron">›</span>
+                </button>
+
+                <button id="exploreBtn" class="landing-btn-secondary">
+                    <div class="btn-text">
+                        <strong>Pelajari Fitur</strong>
+                        <span>Lihat dokumentasi & panduan</span>
+                    </div>
+                    <span class="chevron">›</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="docModal" class="doc-modal hidden">
+        <div class="doc-content card-glass">
+            <div class="doc-header">
+                <h2>Dokumentasi Resmi QR Generate</h2>
+                <button id="closeDocBtn" class="close-btn" title="Tutup Dokumentasi">&times;</button>
+            </div>
+            <div class="doc-body">
+                <div class="doc-intro">
+                    <p>Selamat datang di Pusat Bantuan <strong>QR Generate Generator</strong>. Panduan ini dirancang khusus untuk membantu Anda memahami seluruh fitur kustomisasi tingkat lanjut sehingga Anda dapat menghasilkan QR Code yang tidak hanya estetik, tetapi juga 100% fungsional dan mudah dipindai oleh semua jenis perangkat <i>smartphone</i>.</p>
+                </div>
+                
+                <div class="step-item">
+                    <h4>1. Memasukkan URL / Tautan Target</h4>
+                    <p>Langkah pertama adalah menentukan tujuan kemana pengguna akan diarahkan ketika memindai QR Code Anda.</p>
+                    <ul>
+                        <li>Pastikan URL diawali dengan protokol yang benar, contoh: <code>https://</code> atau <code>http://</code>.</li>
+                        <li><strong>Tips Profesional:</strong> Jika URL terlalu panjang, titik-titik (data matrix) pada QR Code akan semakin padat. Gunakan <i>URL Shortener</i> agar QR Code terlihat lebih renggang dan lebih cepat dipindai kamera resolusi rendah.</li>
+                    </ul>
+                </div>
+
+                <div class="step-item">
+                    <h4> 2. Menyematkan Logo (Branding)</h4>
+                    <p>Anda dapat mengunggah logo perusahaan atau foto profil untuk disematkan tepat di tengah QR Code.</p>
+                    <div class="doc-alert warning">
+                        <strong>Info Teknis:</strong> Sistem kami menggunakan algoritma <i>Error Correction Level H (High)</i>. Artinya, 30% dari struktur data QR Code bisa tertutup (oleh logo) tanpa merusak fungsi scan.
+                    </div>
+                    <ul>
+                        <li><strong>Otomatisasi:</strong> Cukup unggah gambar (JPG/PNG/WebP). Sistem kami berbasis <i>Canvas JavaScript</i> akan secara otomatis memotong gambar Anda menjadi bentuk bundar (Circle Crop) dengan presisi pixel sempurna sebelum dikirim ke Server.</li>
+                    </ul>
+                </div>
+
+                <div class="step-item">
+                    <h4>3. Aturan Kustomisasi Warna (Penting!)</h4>
+                    <p>Kegagalan pemindaian QR Code 90% disebabkan oleh pemilihan warna yang salah. Kamera membaca QR dengan mencari kontras.</p>
+                    <table class="doc-table">
+                        <tr>
+                            <th>Kondisi Kontras</th>
+                            <th>Status Scan</th>
+                            <th>Contoh Kombinasi</th>
+                        </tr>
+                        <tr>
+                            <td>QR Gelap, Background Terang</td>
+                            <td> <strong>Sangat Baik</strong></td>
+                            <td>QR Hitam, Background Putih</td>
+                        </tr>
+                        <tr>
+                            <td>QR Terang, Background Gelap</td>
+                            <td> <strong>Bisa Gagal</strong></td>
+                            <td>QR Putih, Background Hitam</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="step-item">
+                    <h4>4. Menyesuaikan Gaya Visual (Shape Styling)</h4>
+                    <p>QR Generate memungkinkan Anda keluar dari desain kotak-kotak kaku tradisional. Anda memiliki 2 kontrol utama: Bentuk Titik dan Bentuk Sudut bingkai QR.</p>
+                </div>
+
+                <div class="doc-footer">
+                    <p>Sistem ini diproses di Cloud Backend (Serverless) secara real-time. Developed by <strong>YOAN FORUM</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container hidden-start" id="mainApp">
+        <aside class="controls-panel card-glass">
+            <div class="header">
+                <h2>Generate QR</h2>
+                <span class="badge">FREE</span>
+            </div>
+
+            <div class="form-group">
+                <label for="urlInput">URL / Link Target</label>
+                <div class="input-wrapper">
+                    <input type="url" id="urlInput" placeholder="https://example.com" value="https://example.com">
+                    <button class="btn-icon" id="copyUrlBtn" title="Copy URL"></button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Pilih Logo (Opsional)</label>
+                <div class="upload-box" id="uploadBox">
+                    <img id="logoPreview" class="logo-preview hidden" src="" alt="Logo Preview">
+                    <span id="uploadText">Klik atau Drag logo ke sini</span>
+                    <input type="file" id="logoUpload" accept="image/*" hidden>
+                    <button id="removeLogoBtn" class="hidden">Hapus Logo</button>
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div class="form-group">
+                    <label>Warna QR</label>
+                    <div class="color-wrapper" id="qrColorWrapper">
+                        <input type="color" id="qrColor" value="#000000">
+                        <div class="color-preview" id="qrColorPreview" style="background-color: #000000;"></div>
+                        <span id="qrColorValue">#000000</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Background</label>
+                    <div class="color-wrapper" id="bgColorWrapper">
+                        <input type="color" id="bgColor" value="#ffffff">
+                        <div class="color-preview" id="bgColorPreview" style="background-color: #ffffff;"></div>
+                        <span id="bgColorValue">#ffffff</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div class="form-group">
+                    <label>Bentuk Titik (Dots)</label>
+                    <select id="dotsType">
+                        <option value="square">Square</option>
+                        <option value="rounded" selected>Rounded</option>
+                        <option value="dots">Dots</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Bentuk Sudut</label>
+                    <select id="cornerType">
+                        <option value="square">Square</option>
+                        <option value="extra-rounded" selected>Extra Rounded</option>
+                        <option value="dot">Dot</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="btn-primary">Update Preview</button>
+        </aside>
+
+        <main class="preview-panel card-glass">
+            <div class="preview-card">
+                <div class="qr-canvas-container" style="display: flex; justify-content: center; min-height: 250px; min-width: 250px;">
+                    <img id="qrResultImage" src="" alt="QR Code Preview" style="display: none; border-radius: 12px; width: 100%; max-width: 300px; height: auto; object-fit: contain;">
+                </div>
+                <div class="loading-overlay hidden" id="loadingOverlay">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button id="downloadPngBtn" class="btn-secondary">Download PNG</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden">Notifikasi</div>
+
+    <footer class="modern-footer hidden-start" id="footerCredits">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="brand-logo-icon-small">
+                            <div class="logo-dot-sm"></div><div class="logo-dot-sm"></div>
+                            <div class="logo-dot-sm"></div><div class="logo-dot-sm alt"></div>
+                        </div>
+                        <h3>QR Generate</h3>
+                    </div>
+                    <p>Platform enterprise untuk pembuatan QR Code modern dengan tingkat kustomisasi tertinggi. Aman, cepat, dan responsif.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h4>Produk</h4>
+                        <a href="#">Generator QR</a>
+                        <a href="#">Vercel API</a>
+                        <a href="#">Serverless</a>
+                    </div>
+                    <div class="link-column">
+                        <h4>Bantuan</h4>
+                        <a href="#" id="openDocFooter">Dokumentasi API</a>
+                        <a href="#" id="openDocFooter2">Panduan Pengguna</a>
+                    </div>
+                    <div class="link-column">
+                        <h4>Perusahaan</h4>
+                        <a href="#">YOANZ FORUM</a>
+                        <a href="#">Kebijakan Privasi</a>
+                        <a href="#">Syarat & Ketentuan</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <strong>YOAN FORUM</strong>. All rights reserved. Built with precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
